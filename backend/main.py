@@ -34,6 +34,8 @@ def schema():
     from .config import settings
     from .db import connect_readonly
     from .schema_inspector import get_schema_context
+import utils.transport
+import utils.session
     conn = connect_readonly(settings.database_path)
     try:
         return {"schema": get_schema_context(conn)}
